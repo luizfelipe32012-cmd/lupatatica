@@ -52,9 +52,19 @@ footer a{color:#167848}
 </ul>
 <div class="mais">
 <p>Gostou? O pacote completo tem <b>40 treinos</b>, cada um com <b>vídeo animado</b> e ficha de 1 página.</p>
-<a class="link" href="./">Conheça os 40 Treinos Animados de Futebol →</a>
+<a class="link" data-src href="./">Conheça os 40 Treinos Animados de Futebol →</a>
 </div>
 </div>
 <footer>Lupa Tática · <a href="https://www.youtube.com/@LupaTatica" target="_blank" rel="noopener">youtube.com/@LupaTatica</a><br>Adapte intensidade e espaço à idade e ao nível da turma.</footer>
+<script>
+// origem da visita (?src=yt-canal, yt-longo...): repassada aos links marcados com data-src, para a Hotmart mostrar de onde veio cada venda
+(function () {
+  var s = (new URLSearchParams(location.search).get("src") || "").toLowerCase();
+  if (!/^[a-z0-9_-]{1,40}$/.test(s)) return;
+  document.querySelectorAll("a[data-src]").forEach(function (a) {
+    var u = new URL(a.getAttribute("href"), location.href); u.searchParams.set("src", s); a.href = u.href;
+  });
+})();
+</script>
 </body>
 </html>

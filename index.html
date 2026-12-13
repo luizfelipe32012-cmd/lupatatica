@@ -77,7 +77,7 @@
 <h1>40 treinos de futebol com <span>vídeo animado</span> e ficha pronta para levar ao campo</h1>
 <p class="sub">Mostre a jogada para a turma em segundos, no celular ou na TV, e aplique o treino com a ficha de 1 página na mão. Do aquecimento ao goleiro, para turmas do sub-7 ao sub-13+.</p>
 <p class="preco">Preço de lançamento<b>R$ 27</b><small>(o preço vai subir depois do lançamento)</small></p>
-<a class="btn" href="https://pay.hotmart.com/Q108906762H">Quero os 40 treinos por R$ 27</a>
+<a class="btn" data-src href="https://pay.hotmart.com/Q108906762H">Quero os 40 treinos por R$ 27</a>
 </div></section>
 
 <section class="video"><div class="w">
@@ -178,11 +178,21 @@
 <h2>Chega de montar treino do zero</h2>
 <p class="centro">Pare de perder tempo montando treino do zero. Com os <b>40 Treinos Animados de Futebol</b> você chega no campo com a aula pronta, e a turma entende a jogada na primeira vez.</p>
 <p class="preco">Preço de lançamento<b>R$ 27</b><small>(o preço vai subir depois do lançamento)</small></p>
-<a class="btn" href="https://pay.hotmart.com/Q108906762H">Quero os 40 treinos por R$ 27</a>
+<a class="btn" data-src href="https://pay.hotmart.com/Q108906762H">Quero os 40 treinos por R$ 27</a>
 <p class="aviso">Adapte intensidade e espaço à idade e ao nível da turma.</p>
 </div></section>
 
 </div>
 
+<script>
+// origem da visita (?src=yt-canal, yt-longo...): repassada aos links marcados com data-src, para a Hotmart mostrar de onde veio cada venda
+(function () {
+  var s = (new URLSearchParams(location.search).get("src") || "").toLowerCase();
+  if (!/^[a-z0-9_-]{1,40}$/.test(s)) return;
+  document.querySelectorAll("a[data-src]").forEach(function (a) {
+    var u = new URL(a.getAttribute("href"), location.href); u.searchParams.set("src", s); a.href = u.href;
+  });
+})();
+</script>
 </body>
 </html>

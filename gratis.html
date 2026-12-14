@@ -20,6 +20,12 @@ h1 span{color:#c6ff3d}
 .sub{font-size:19px;max-width:640px;margin:0 auto 28px;opacity:.95}
 .btn{display:inline-block;background:#c6ff3d;color:#0f3b22;font-weight:800;font-size:19px;padding:18px 34px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
+[hidden]{display:none!important}
+.isca{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:0 auto}
+.isca input{font:inherit;font-size:17px;padding:14px 18px;border-radius:999px;border:0;outline:none}
+.isca input:focus{box-shadow:0 0 0 3px #c6ff3d}
+.isca .btn{border:0;cursor:pointer;font-family:inherit}
+.pronto p{max-width:520px;margin:0 auto 16px}
 .nota{font-size:14px;opacity:.85;margin-top:12px}
 .w{max-width:760px;margin:0 auto;padding:44px 20px}
 h2{font-size:26px;color:#0f5532;text-align:center;margin:0 0 20px}
@@ -38,8 +44,17 @@ footer a{color:#167848}
 <img src="img/logo.png" alt="Lupa Tática">
 <h1>5 Treinos Grátis de Futebol: <span>com ficha pronta</span> para aplicar em campo</h1>
 <p class="sub">Baixe grátis 5 treinos do pacote Lupa Tática, de categorias diferentes: Semáforo (aquecimento), Passe e siga em triângulo, 2x1 para o gol, Rondo 4x1 e Pressão pós-perda em 5 segundos.</p>
-<a class="btn" href="pdf/5-Treinos-Gratis-Lupa-Tatica.pdf" download>Quero os 5 treinos grátis</a>
-<p class="nota">PDF gratuito, sem cadastro.</p>
+<form id="isca" class="isca" action="https://assets.mailerlite.com/jsonp/2869148/forms/206874282421126974/subscribe" method="post">
+<input type="text" name="fields[name]" placeholder="Seu primeiro nome" autocomplete="given-name" required>
+<input type="email" name="fields[email]" placeholder="Seu melhor e-mail" autocomplete="email" required>
+<input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+<button class="btn" type="submit">Quero os 5 treinos grátis</button>
+</form>
+<div id="pronto" class="pronto" hidden>
+<p><b>Pronto!</b> Os treinos também foram para o seu e-mail (confira a caixa de promoções).</p>
+<a class="btn" href="pdf/5-Treinos-Gratis-Lupa-Tatica.pdf" download>Baixar o PDF agora</a>
+</div>
+<p class="nota">PDF gratuito. Seus dados ficam só com a Lupa Tática e você sai da lista quando quiser.</p>
 </section>
 <div class="w">
 <h2>O que vem no PDF</h2>
@@ -56,6 +71,18 @@ footer a{color:#167848}
 </div>
 </div>
 <footer>Lupa Tática · <a href="https://www.youtube.com/@LupaTatica" target="_blank" rel="noopener">youtube.com/@LupaTatica</a><br>Adapte intensidade e espaço à idade e ao nível da turma.</footer>
+<script>
+// isca: cadastra no MailerLite (grupo "Isca 5 treinos" → 3 e-mails) e libera o PDF na hora
+(function () {
+  var f = document.getElementById("isca"), ok = document.getElementById("pronto");
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var b = f.querySelector("button"); b.disabled = true; b.textContent = "Enviando...";
+    var fim = function () { f.hidden = true; ok.hidden = false; };
+    fetch(f.action, { method: "POST", body: new FormData(f), mode: "no-cors" }).then(fim, fim);
+  });
+})();
+</script>
 <script>
 // origem da visita (?src=yt-canal, yt-longo...): repassada aos links marcados com data-src, para a Hotmart mostrar de onde veio cada venda
 (function () {

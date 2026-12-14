@@ -68,6 +68,12 @@
 .lt .final h2{color:#fff}
 .lt .aviso{font-size:14px;opacity:.85;margin-top:22px;font-style:italic}
 .lt a{color:var(--v)}
+.lt .deps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:900px;margin:0 auto}
+.lt .dep{background:#fff;border:1px solid #e1e8e3;border-top:5px solid var(--v);border-radius:12px;padding:20px 22px;margin:0}
+.lt .dep p{font-style:italic}
+.lt .dep img{width:100%;border-radius:8px;margin-bottom:12px}
+.lt .dep footer{font-weight:700;color:var(--vd)}
+.lt .dep footer small{display:block;font-weight:400;color:var(--m)}
 @media(max-width:700px){.lt{font-size:16px}.lt section{padding:40px 0}.lt .hero h1{font-size:28px}.lt h2{font-size:24px}.lt .fichas,.lt .cards,.lt .bonus{grid-template-columns:1fr}.lt .fichas figure{max-width:380px;margin:0 auto}.lt .garantia{flex-direction:column;text-align:center}.lt .btn{font-size:17px;padding:16px 24px}}
 </style>
 <div class="lt">
@@ -156,6 +162,12 @@
 <p>Os treinos são baseados em <b>exercícios clássicos</b>, usados por escolas de futebol e federações, organizados e explicados para a realidade da escolinha. Cada ficha traz as <b>referências</b> do exercício no rodapé.</p>
 </div></section>
 
+<!-- Depoimentos: a seção só aparece quando a lista DEPOIMENTOS (no fim da página) tiver algum item -->
+<section id="depoimentos" hidden><div class="w">
+<h2>O que dizem os professores</h2>
+<div class="deps"></div>
+</div></section>
+
 <section class="alt"><div class="w">
 <div class="garantia">
 <div class="selo"><b>7</b>dias de<br>garantia</div>
@@ -184,6 +196,25 @@
 
 </div>
 
+<script>
+// Depoimentos reais de professores (com autorização). Para mostrar, acrescente itens assim:
+// { texto: "O que a pessoa disse.", nome: "Nome Sobrenome", cargo: "Professor de escolinha, Cidade-UF", foto: "img/depoimento-1.jpg" }
+// (foto é opcional: print da conversa ou foto do treino). Lista vazia = seção escondida.
+var DEPOIMENTOS = [];
+(function () {
+  if (!DEPOIMENTOS.length) return;
+  var sec = document.getElementById("depoimentos"), box = sec.querySelector(".deps");
+  DEPOIMENTOS.forEach(function (d) {
+    var f = document.createElement("figure"); f.className = "dep";
+    if (d.foto) { var i = document.createElement("img"); i.src = d.foto; i.alt = "Depoimento de " + d.nome; i.loading = "lazy"; f.appendChild(i); }
+    var p = document.createElement("p"); p.textContent = "“" + d.texto + "”"; f.appendChild(p);
+    var c = document.createElement("footer"); c.textContent = d.nome;
+    if (d.cargo) { var sm = document.createElement("small"); sm.textContent = d.cargo; c.appendChild(sm); }
+    f.appendChild(c); box.appendChild(f);
+  });
+  sec.hidden = false;
+})();
+</script>
 <script>
 // origem da visita (?src=yt-canal, yt-longo...): repassada aos links marcados com data-src, para a Hotmart mostrar de onde veio cada venda
 (function () {

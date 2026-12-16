@@ -47,7 +47,7 @@ footer a{color:#167848}
 <form id="isca" class="isca" action="https://assets.mailerlite.com/jsonp/2869148/forms/206874282421126974/subscribe" method="post">
 <input type="text" name="fields[name]" placeholder="Seu primeiro nome" autocomplete="given-name" required>
 <input type="email" name="fields[email]" placeholder="Seu melhor e-mail" autocomplete="email" required>
-<input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+<input type="hidden" name="fields[origem]" id="origem" value="direto"><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
 <button class="btn" type="submit">Quero os 5 treinos grátis</button>
 </form>
 <div id="pronto" class="pronto" hidden>
@@ -88,6 +88,7 @@ footer a{color:#167848}
 (function () {
   var s = (new URLSearchParams(location.search).get("src") || "").toLowerCase();
   if (!/^[a-z0-9_-]{1,40}$/.test(s)) return;
+  var o = document.getElementById("origem"); if (o) o.value = s;   // cadastro no MailerLite com a origem (campo "origem")
   document.querySelectorAll("a[data-src]").forEach(function (a) {
     var u = new URL(a.getAttribute("href"), location.href); u.searchParams.set("src", s); a.href = u.href;
   });
